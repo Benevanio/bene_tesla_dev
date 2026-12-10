@@ -2,6 +2,13 @@
 
 Site de portfólio profissional de **Benevanio Santos**, Engenheiro de Software · Backend & Integrações (Full Stack e Desktop). Apresenta, em uma narrativa visual única, a trajetória profissional, a experiência corporativa, os princípios de arquitetura, a stack técnica, os projetos e as formas de contato.
 
+🌐 **Site no ar:** [bene-tesla-dev.com.br](https://bene-tesla-dev.com.br)
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+
 A experiência foi pensada para o visitante entender rapidamente a sequência:
 
 **quem sou → minha experiência → o que construí → minhas especialidades → minha stack → minha evolução profissional → como entrar em contato.**
@@ -23,6 +30,7 @@ O design segue uma identidade sóbria e técnica — tipografia forte, hierarqui
 | Logos de tecnologias | [Simple Icons](https://simpleicons.org/) |
 | Ícones de interface | lucide-react |
 | Fontes | Outfit + Public Sans (`next/font/google`) |
+| Deploy | Vercel |
 
 ## Funcionalidades
 
@@ -47,7 +55,7 @@ O design segue uma identidade sóbria e técnica — tipografia forte, hierarqui
 
 ## Estrutura
 
-```
+```text
 app/
   layout.tsx          Metadados, fontes, tema inicial e estilos globais
   icon.png, apple-icon.png   Favicon (logo)
@@ -70,77 +78,17 @@ components/
 data/
   portfolio.ts        Conteúdo do site (fonte única de verdade)
   techIcons.ts        Registro dos logos usados (Simple Icons)
+public/
+  logo.png, robots.txt, sitemap.xml
 ```
 
-### Diagrama de arquitetura
-
-```mermaid
-flowchart TD
-    User([Visitante]) --> Vercel[Vercel<br/>bene-tesla-dev.com.br]
-    Vercel --> Next[Next.js 16 App Router<br/>build --webpack]
-
-    subgraph App["app/"]
-        Layout["layout.tsx<br/>metadata · next/font · tema"]
-        Page["page.tsx<br/>composição + JSON-LD"]
-        CSS["globals.css<br/>Tailwind 4 + tokens"]
-        OG["opengraph-image / twitter-image"]
-        Icons["icon.png / apple-icon.png"]
-    end
-
-    Next --> Layout --> Page
-    Layout --> CSS
-    Next --> OG
-    Next --> Icons
-    OG --> Seo["components/seo/ogImage"]
-
-    subgraph UI["components/"]
-        Nav["ui/Nav · ThemeToggle"]
-        Hero["hero/Hero"]
-        Scene["three/HeroScene<br/>SVG + anime.js"]
-        Sections["sections/<br/>About · Results · Architecture<br/>Technologies · Talks · Contact"]
-        Origin["journey/Origin"]
-        Timeline["timeline/Timeline"]
-        Projects["projects/Projects"]
-        Footer["ui/Footer"]
-        Cv["ui/CvModal<br/>(dynamic)"]
-        Util["ui/AnimateIn · CountUp · TechIcon"]
-    end
-
-    Page --> Nav & Hero & Sections & Origin & Timeline & Projects & Footer
-    Hero --> Scene
-    Hero -.sob demanda.-> Cv
-    Sections --> Util
-
-    Data[("data/portfolio.ts<br/>personal · techStack · metrics<br/>timeline · projects · talks · cvLinks")]
-    TechIcons["data/techIcons.ts<br/>simple-icons"]
-    Data --> Page
-    Data --> Sections
-    Data --> Projects
-    Data --> Timeline
-    TechIcons --> Util
-
-    subgraph Libs["Bibliotecas"]
-        Anime[animejs]
-        Lucide[lucide-react]
-    end
-    Scene --> Anime
-    Util --> Anime
-    UI --> Lucide
-
-    subgraph Public["public/"]
-        Logo[logo.png]
-        Robots[robots.txt]
-        Sitemap[sitemap.xml]
-        GSC[google*.html]
-    end
-    Nav --> Logo
-    Vercel --> Robots & Sitemap & GSC
-```
 ## Como executar
 
 Pré-requisitos: Node.js 20+.
 
 ```bash
+git clone https://github.com/Benevanio/bene_tesla_dev.git
+cd bene_tesla_dev
 npm install
 npm run dev
 ```
@@ -160,17 +108,9 @@ npm run start
 
 Todo o texto e os dados exibidos ficam em `data/portfolio.ts` (dados pessoais, métricas, linha do tempo, projetos, princípios e links de currículo). Os logos das tecnologias são resolvidos por `slug` em `data/techIcons.ts` — para adicionar uma tecnologia, inclua-a em `techStack` com um `slug` existente no Simple Icons e registre o ícone correspondente.
 
-## Autor
+## Segurança
 
-**Benevanio Santos** — Engenheiro de Software · Backend & Integrações (Full Stack e Desktop)
-
-- LinkedIn: https://linkedin.com/in/bene-tesla
-- GitHub: https://github.com/Benevanio
-
-## Segurança e Rate Limiting
-
-
-**Headers de segurança** (definidos em `next.config.ts`, sem custo de execução por requisição):
+Headers de segurança definidos em `next.config.ts`, sem custo de execução por requisição:
 
 | Header | Valor |
 | --- | --- |
@@ -180,4 +120,15 @@ Todo o texto e os dados exibidos ficam em `data/portfolio.ts` (dados pessoais, m
 | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), interest-cohort=()` |
 | `Content-Security-Policy` | `frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'` |
 
-A CSP é propositalmente parcial: não restringe `script-src` nem `style-src`, porque o Next.js injeta scripts e estilos inline (inclusive o JSON-LD) e uma política estrita exigiria nonces, o que tornaria as páginas dinâmicas e pioraria o desempenho.
+A CSP é propositalmente parcial: não restringe `script-src` nem `style-src`, porque o Next.js injeta scripts e estilos inline (inclusive o JSON-LD) e uma política estrita exigiria nonces.
+
+## Autor
+
+**Benevanio Santos** — Engenheiro de Software · Backend & Integrações (Full Stack e Desktop)
+
+- LinkedIn: https://linkedin.com/in/bene-tesla
+- GitHub: https://github.com/Benevanio
+
+## Como contribuir
+
+Este é um projeto pessoal (o site-portfólio do autor). Sugestões e correções são bem-vindas via *issues*; se encontrar algum problema, descreva o que viu e em qual seção do site.
